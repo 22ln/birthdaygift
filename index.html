@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>For Ace 🫃</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Pixel font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+          rel="stylesheet">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div id="pixelBackground"></div>
+
+    <!-- Floating decorations -->
+    <div class="floating-decorations">
+        <span>✦</span>
+        <span>♡</span>
+        <span>✦</span>
+        <span>♥</span>
+        <span>✧</span>
+        <span>♡</span>
+        <span>✦</span>
+        <span>♥</span>
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 1 : PASSWORD -->
+    <!-- ========================= -->
+
+    <section id="passwordScreen" class="screen active">
+
+        <div class="pixel-window">
+
+            <div class="window-top">
+                <span>♡ Ace'S BIRTHDAY QUEST ♡</span>
+            </div>
+
+            <div class="window-content">
+
+                <div class="pixel-lock">
+                    🔐
+                </div>
+
+                <h1 class="pixel-title">
+                    SECRET AREA
+                </h1>
+
+                <p class="pixel-text">
+                    ENTER THE<br>
+                    BIRTHDAY CODE
+                </p>
+
+                <div id="codeDisplay" class="code-display">
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                </div>
+
+                <div class="keypad">
+
+                    <button class="key" data-number="1">1</button>
+                    <button class="key" data-number="2">2</button>
+                    <button class="key" data-number="3">3</button>
+
+                    <button class="key" data-number="4">4</button>
+                    <button class="key" data-number="5">5</button>
+                    <button class="key" data-number="6">6</button>
+
+                    <button class="key" data-number="7">7</button>
+                    <button class="key" data-number="8">8</button>
+                    <button class="key" data-number="9">9</button>
+
+                    <button class="key empty"></button>
+                    <button class="key" data-number="0">0</button>
+                    <button class="key delete" id="deleteKey">⌫</button>
+
+                </div>
+
+                <p id="wrongCode" class="wrong-code">
+                    WRONG CODE... TRY AGAIN (hint: M/DD)
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 2 : BIRTHDAY -->
+    <!-- ========================= -->
+
+    <section id="birthdayScreen" class="screen">
+
+        <div class="birthday-stars">
+            ✦　✧　★　✦　♡　✧　★　✦
+        </div>
+
+        <div class="birthday-content">
+
+            <div class="pixel-cake">
+                🎂
+            </div>
+
+            <p class="small-pixel-text">
+                ✦ QUEST UNLOCKED ✦
+            </p>
+
+            <h1 class="huge-title">
+                HAPPY
+                <br>
+                BIRTHDAY
+                <br>
+                <span>ACEEEEE!</span>
+            </h1>
+
+            <div class="pixel-heart">
+                ♥ ♥ ♥
+            </div>
+
+            <button id="startButton" class="pixel-button">
+                START ✦
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 3 : INTRO -->
+    <!-- ========================= -->
+
+    <section id="introScreen" class="screen">
+
+        <div class="dialogue-box">
+
+            <div class="character">
+                𖠘
+            </div>
+
+            <div class="dialogue">
+
+                <div class="dialogue-name">
+                    ✦ A MESSAGE FOR ACE ✦
+                </div>
+
+                <p id="introText"><span class="dialogue-cursor">█</span></p>
+
+            </div>
+
+        </div>
+
+        <button id="continueButton" class="pixel-button hidden">
+            CONTINUE →
+        </button>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 4 : GIFT SELECTION -->
+    <!-- ========================= -->
+
+    <section id="giftsScreen" class="screen">
+
+        <div class="gift-header">
+
+            <p class="small-pixel-text">
+                ✦ YOUR QUEST ✦
+            </p>
+
+            <h1>
+                CHOOSE YOUR GIFT
+            </h1>
+
+        </div>
+
+
+        <div class="gift-container">
+
+            <!-- Gift 1 -->
+            <button class="gift-card" data-gift="letter">
+
+                <div class="gift-glow"></div>
+
+                <div class="gift-box">
+                    🎁
+                </div>
+
+                <div class="gift-name">
+                    u better read it all 
+                </div>
+
+                <div class="opened-mark" id="letterMark">
+                    ✓ OPENED
+                </div>
+
+            </button>
+
+
+            <!-- Gift 2 -->
+            <button class="gift-card" data-gift="photos">
+
+                <div class="gift-glow"></div>
+
+                <div class="gift-box">
+                    🎁
+                </div>
+
+                <div class="gift-name">
+                    A little trip through time 
+                </div>
+
+
+                <div class="opened-mark" id="photosMark">
+                    ✓ OPENED
+                </div>
+
+            </button>
+
+
+            <!-- Gift 3 -->
+            <button class="gift-card" data-gift="song">
+
+                <div class="gift-glow"></div>
+
+                <div class="gift-box">
+                    🎁
+                </div>
+
+                <div class="gift-name">
+                    idk 
+                </div>
+
+                <div class="opened-mark" id="songMark">
+                    ✓ OPENED
+                </div>
+
+            </button>
+
+        </div>
+
+
+        <p class="gift-hint">
+            ✦ Open all three gifts to complete the quest ✦
+        </p>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 5 : LETTER -->
+    <!-- ========================= -->
+
+    <section id="letterScreen" class="screen gift-screen">
+
+        <div class="gift-popup">
+
+            <div class="popup-title">
+                A LETTER FOR ACE ✦
+            </div>
+
+            <div id="envelope" class="envelope">
+
+                <div class="envelope-flap">
+                    ♥
+                </div>
+
+                <div class="envelope-body">
+                    💌
+                </div>
+
+            </div>
+
+            <p id="openLetterText">
+                TAP THE LETTER
+            </p>
+
+
+            <div id="letterContent" class="letter-content">
+
+                <div class="paper">
+
+                    <h2>
+                        Dear Ace ♡
+                    </h2>
+
+                    <p id="letterTyping"></p>
+
+                    <div class="letter-signature">
+                        — Big Toe ♡
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button class="back-button" onclick="goBackToGifts()">
+                ← BACK TO GIFTS
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 6 : PHOTOS -->
+    <!-- ========================= -->
+
+    <section id="photosScreen" class="screen gift-screen">
+
+        <div class="photo-gallery">
+
+            <div class="popup-title">
+                OUR MEMORIES ✦
+            </div>
+
+            <div class="photo-frame">
+
+                <img id="memoryImage"
+                     src="media/image1.png"
+                     alt="Memory">
+                
+                <video id="memoryVideo"
+                controls
+                style="display: none;">
+                </video>
+
+            </div>
+
+            <p id="photoCaption">
+                kidnapped Ace
+            </p>
+
+            <div class="photo-controls">
+
+                <button id="prevPhoto">
+                    ◀
+                </button>
+
+                <span id="photoCounter">
+                    1 / 22
+                </span>
+
+                <button id="nextPhoto">
+                    ▶
+                </button>
+
+            </div>
+
+            <button class="back-button" onclick="goBackToGifts()">
+                ← BACK TO GIFTS
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 7 : SONG -->
+    <!-- ========================= -->
+
+    <section id="songScreen" class="screen gift-screen">
+
+        <div class="music-player">
+
+            <div class="popup-title">
+                Eggdog for you 🎵 
+            </div>
+
+            <div class="music-disc">
+                💿
+            </div>
+
+            <div class="music-title">
+                HAPPY BIRTHDAY ACE ♡
+            </div>
+
+            <div class="equalizer">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <video id="birthdaySong" width="100%" controls>
+                <source src="media/video2.mp4" type="video/mp4"></video>
+
+            <p></p>
+            <button id="playSong" class="play-button">
+                ▶ PLAY
+            </button>
+
+             <p class="music-note">
+                i was searching for bd song but i found something better ✦ 
+            </p>
+
+            <button class="back-button" onclick="goBackToGifts()">
+                ← BACK TO GIFTS
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 8 : FINAL -->
+    <!-- ========================= -->
+
+    <section id="finalScreen" class="screen">
+
+        <div class="final-content">
+            <p class="small-pixel-text">
+                ✦ QUEST COMPLETE ✦
+            </p>
+
+            <h1 class="final-title">
+                HAPPY
+                <br>
+                BIRTHDAY
+                <br>
+                <span>ACEEEEE!</span>
+            </h1>
+
+            <div class="pixel-cake big-cake">
+                🎂
+            </div>
+
+            <p class="final-message">
+                I hope your day is filled with
+                laughter, love,
+                and lots of cake. ♡
+            </p>
+
+            <div class="hearts">
+                ♥ ♥ ♥ ♥ ♥
+            </div>
+
+            <button id="restartButton" class="pixel-button">
+                PLAY AGAIN ↻
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
